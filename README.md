@@ -2,6 +2,8 @@
 
 Summarize local Apache combined access log records by status, request path, client address, and numeric response bytes. Malformed lines are reported with line numbers. Log contents stay local; no network access is performed.
 
+Quoted fields support Apache's backslash escaping for literal quotes and backslashes.
+
 ```powershell
 python apache_access_log_summary.py access.log
 ```

@@ -7,7 +7,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-PATTERN = re.compile(r'^(\S+) \S+ \S+ \[([^]]+)\] "([^"]*)" (\d{3}) (\S+) "([^"]*)" "([^"]*)"$')
+PATTERN = re.compile(r'^(\S+) \S+ \S+ \[([^]]+)\] "((?:\\.|[^"\\])*)" (\d{3}) (\S+) "((?:\\.|[^"\\])*)" "((?:\\.|[^"\\])*)"$')
 def summarize(text: str) -> dict[str, object]:
     statuses: Counter[str] = Counter()
     paths: Counter[str] = Counter()

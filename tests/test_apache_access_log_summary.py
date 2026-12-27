@@ -17,6 +17,16 @@ class LogTests(unittest.TestCase):
     def test_request_with_query(self):
         result = summarize(LINE1.replace("/index.html", "/x?q=1"))
         self.assertEqual(result["topPaths"][0]["path"], "/x?q=1")
+    def test_escaped_quote_in_request_target(self):
+        line = LINE1.replace("/index.html", r'/say/\"hi')
+        result = summarize(line)
+        self.assertEqual(result["recordCount"], 1)
+        self.assertEqual(result["malformedCount"], 0)
+    def test_escaped_quote_in_user_agent(self):
+        line = LINE1.replace('"Agent/1"', r'"Agent/\"1"')
+        result = summarize(line)
+        self.assertEqual(result["recordCount"], 1)
+        self.assertEqual(result["malformedCount"], 0)
     def test_client_counts(self):
         result = summarize(LINE1 + "\n" + LINE1.replace("192.0.2.1", "198.51.100.2"))
         self.assertEqual(len(result["topClients"]), 2)
